@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does your phone give away?</title>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    max-width: 680px;
+    margin: 40px auto;
+    padding: 0 16px;
+    line-height: 1.5;
+    color: #222;
+    background: white;
+  }
+  h1 { font-size: 30px; margin-bottom: 10px; }
+  h2 { font-size: 21px; margin-top: 36px; margin-bottom: 8px; }
+  label.switch {
+    display: block;
+    margin: 16px 0 4px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  label.switch input {
+    width: 16px;
+    height: 16px;
+    vertical-align: -2px;
+    margin: 0 6px 0 0;
+  }
+  .note {
+    background: #f4f4f4;
+    border: 1px solid #ccc;
+    padding: 8px 10px;
+    margin: 0 0 4px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .note.off { color: #555; }
+  .out {
+    font-family: monospace;
+    background: #f4f4f4;
+    border: 1px solid #ccc;
+    padding: 10px;
+    min-height: 22px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    margin-top: 8px;
+  }
+  small { color: #555; }
+  li { margin-bottom: 8px; }
+  footer { margin-top: 44px; font-size: 14px; color: #666; }
+</style>
+</head>
+<body>
+
+<h1>What does your phone give away?</h1>
+
+<p>Your phone connects to WiFi, knows where it is and runs apps that ask for permissions. Each of these is useful on its own. Together they can tell a lot about you.</p>
+
+<p>Flip the switches below, one by one. Each one has a gray box that says what a website or an app could learn from it. The switches are the only input on this page.</p>
+
+<p><b>This page does not read your phone.</b> It does not touch your WiFi, your location, your contacts or your photos. Every example is made up. Nothing is sent anywhere and nothing is saved. The page works offline.</p>
+
+<h2>1. Phone settings</h2>
+<p>These are switches in the system settings or in the browser.</p>
+
+<label class="switch"><input type="checkbox" id="wifi"> WiFi on</label>
+<div class="note off" id="noteWifi"></div>
+
+<label class="switch"><input type="checkbox" id="location"> Location on</label>
+<div class="note off" id="noteLocation"></div>
+
+<label class="switch"><input type="checkbox" id="cookies"> Cookies allowed</label>
+<div class="note off" id="noteCookies"></div>
+
+<h2>2. Apps</h2>
+<p>These two come with the apps you install and the phone you use.</p>
+
+<label class="switch"><input type="checkbox" id="social"> Social media app installed</label>
+<div class="note off" id="noteSocial"></div>
+
+<label class="switch"><input type="checkbox" id="adid"> Advertising ID on</label>
+<div class="note off" id="noteAdid"></div>
+
+<h2>3. App permissions</h2>
+<p>Each permission is a yes or no for one app. You can change it later in the phone settings.</p>
+
+<label class="switch"><input type="checkbox" id="contacts"> Contacts permission</label>
+<div class="note off" id="noteContacts"></div>
+
+<label class="switch"><input type="checkbox" id="mic"> Microphone permission</label>
+<div class="note off" id="noteMic"></div>
+
+<label class="switch"><input type="checkbox" id="photos"> Photos permission</label>
+<div class="note off" id="notePhotos"></div>
+
+<h2>4. The profile</h2>
+<p>Every switch that is on adds one sentence. This is what someone on the other side could write down about you.</p>
+<div class="out" id="profileOut"></div>
+<p>Things the profile knows: <b id="profileCount">0</b> of 8</p>
+
+<h2>What can you do about it?</h2>
+
+<p>You cannot turn everything off. A phone without location, WiFi or photos is not much fun. The goal is to give away less for no good reason.</p>
+
+<ul>
+  <li><b>Check the app permissions.</b> Open the phone settings and look at which apps may use contacts, microphone, location and photos. Take the permission away from apps that do not need it. Pick "only this photo" instead of the whole gallery when the phone offers it.</li>
+  <li><b>Reset your advertising ID.</b> On iPhone it is under Privacy and Security, then Tracking. On Android it is under Settings, then Google, then Ads. You can also turn off personalised ads there.</li>
+  <li><b>Turn WiFi off when you are out.</b> Also look for "ask to join networks". On iPhone you can turn off "Networking and Wireless" under Location Services and System Services. On Android it is called "WiFi scanning", under Location.</li>
+  <li><b>Block third-party cookies.</b> Your browser has a setting for it, or it blocks them by default. A private window helps with things you do not want to keep.</li>
+  <li><b>Check the location tag before you post a photo.</b> Some apps remove it on upload. Some do not. Some apps ask for the whole gallery just to show you a filter.</li>
+  <li><b>Say no to "find friends".</b> Do not upload your contacts to a social app just to find one person. That uploads your whole family too.</li>
+</ul>
+
+<p>None of this makes you invisible. Your mobile provider still sees which cell tower you use, and every website sees your IP address. But every permission you take away is one less piece of you in someone else's profile.</p>
+
+<footer>Made by 04HM4N for Hack Club Explorables.</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // one entry per switch: its text when on and when off, and the line it adds to the profile
+  var PARTS = [
+    {
+      id: "wifi",
+      noteId: "noteWifi",
+      on: "On. Your phone looks for WiFi networks around it, and it asks for the networks it joined before by name. Routers and hotspots nearby hear that. Every network also has a hardware number, and companies collect those numbers together with addresses, like a map. With that map, a device can place your phone within a few metres, even indoors where GPS is weak. Some shops count the phones that pass by this way, and no app has to be installed.\n\nFor example: you were near the main station at 19:40, and the same phone showed up there again on Thursday.",
+      off: "Off. Your phone does not scan for WiFi networks, so nobody hears it looking. That removes one way to place you indoors. Your mobile provider still knows which cell tower your phone is on, so it still knows roughly which area you are in.",
+      profile: "You were near the main station at 19:40 on Tuesday, and the same phone was back there on Thursday."
+    },
+    {
+      id: "location",
+      noteId: "noteLocation",
+      on: "On. Apps with location permission get your coordinates. The phone works them out from GPS, from the WiFi networks around it and from cell towers. A maps app needs this. A game or a shopping app usually does not. Some apps ask for your location all the time, even in the background. A list of places with times tells a lot: where you sleep, where you go to school, when you leave, and who you meet if two phones stand next to each other for an hour.\n\nFor example: you were at this address at 19:40, and the same address shows up every night of the week.",
+      off: "Off. Apps cannot read your exact position. Your mobile provider still sees which cell tower your phone uses, so it knows the town or the area, but not the room you are in.",
+      profile: "Your phone sleeps at the same address every night, so that is probably where you live."
+    },
+    {
+      id: "cookies",
+      noteId: "noteCookies",
+      on: "On. Cookies are small text files that a website leaves in your browser. Cookies from the site itself are useful, because they keep you logged in. Cookies and tracking pixels from ad companies sit on thousands of different websites, so the same company watches which pages you open, where and when. Put enough pages together and it can guess your interests, your age group and what you want to buy.\n\nFor example: you looked at sneakers on three websites, so a holiday page now shows you sneaker ads.",
+      off: "Off. Your browser blocks tracking cookies. Some login cookies can get blocked too, so a few sites will log you out. You are harder to follow from one site to the next. Your IP address and the details of your browser still give away a little.",
+      profile: "You looked at sneakers on three sites, so an ad network files you under \"wants new sneakers\"."
+    },
+    {
+      id: "social",
+      noteId: "noteSocial",
+      on: "On. A social app sees everything you do inside it: which posts you stop on, how long you look, who you follow and when you are online. Your account and your phone number tie that to you. Many social apps also ask for your contacts, photos or microphone, and then the list gets much longer. The app learns what keeps you watching, and it shows you more of that.\n\nFor example: you watched 40 videos about a game, so your feed fills up with that game and with ads for it.",
+      off: "Off. With no social app installed, that app collects nothing on your phone. The same site in a browser is a different story: it still sees your IP address, sets cookies and knows when you are logged in.",
+      profile: "You watch videos in one app late in the evening, so it learns what keeps you watching."
+    },
+    {
+      id: "adid",
+      noteId: "noteAdid",
+      on: "On. Every phone has an advertising ID. It is a code that looks random and is shared with apps so they can show ads. Apps are not supposed to learn your name, only that code. But many apps work with the same ad company, so your game, your shopping app and your news app all feed the same profile. The code never changes, unless you reset it.\n\nFor example: your ad ID follows you across apps, so a game you play at night knows what you put in your shopping cart in the afternoon.",
+      off: "Off. Apps get a code made of zeros or nothing at all, so old data no longer matches your phone. Apps can still guess a little from your IP address and your phone model.",
+      profile: "Your ad ID follows you across apps, so one company can see your whole day in pieces."
+    },
+    {
+      id: "contacts",
+      noteId: "noteContacts",
+      on: "On. An app with contacts permission can read your whole address book: names, phone numbers, sometimes birthdays and home addresses. That includes people who never installed the app and never agreed to anything. Contacts also show the app who you know, who you write to and who you might know next.\n\nFor example: that app reads your contacts, so your best friend's number lands on its servers too.",
+      off: "Off. The app cannot read your address book. It can still find your name if a friend allows their contacts and has your number saved.",
+      profile: "That app reads your contacts, so it knows who your friends and family are."
+    },
+    {
+      id: "mic",
+      noteId: "noteMic",
+      on: "On. An app with microphone permission can record while it runs, and some apps keep running in the background. Sound says a lot: which show is on in the room, whether you are in a car, at school or at home, and who else is talking. There is no public proof that big ad companies record your microphone for ads. The permission is real anyway, and so are bugs and hacks. Recording also costs battery and data, which is why phones show a green dot when an app uses the microphone.\n\nFor example: an app hears the same TV show at 20:15 every Monday, so it can guess what you watch.",
+      off: "Off. No app can use the microphone. Voice messages and recordings still work, because the system asks you at that moment.",
+      profile: "An app can hear the TV in your room, so it can guess which shows you watch."
+    },
+    {
+      id: "photos",
+      noteId: "notePhotos",
+      on: "On. Photos carry hidden data: when a picture was taken, with which phone, and often where. Photos from your room, your school and your last holiday, with dates and places, show where you sleep, where you go and what you own. There are faces, friends and sometimes a timetable on the desk in the background. On newer phones an app can ask for one photo at a time, but many apps still get the whole gallery once you tap \"allow all\".\n\nFor example: a photo in your gallery was taken at 14:02 at this school, so the app knows which school you visit.",
+      off: "Off. The app only gets the one photo you pick in the system picker. The rest of your gallery stays closed. Photos you shared with that app before can still be on its servers.",
+      profile: "Your photo library has pictures of your room and your school, with the time and place inside the files."
+    }
+  ];
+
+  var profileOut = document.getElementById("profileOut");
+  var profileCount = document.getElementById("profileCount");
+
+  function update() {
+    var lines = [];
+    for (var i = 0; i < PARTS.length; i++) {
+      var part = PARTS[i];
+      var on = document.getElementById(part.id).checked;
+      var note = document.getElementById(part.noteId);
+      note.textContent = on ? part.on : part.off;
+      note.className = on ? "note" : "note off";
+      if (on) lines.push("- " + part.profile);
+    }
+    profileCount.textContent = lines.length;
+    if (lines.length === 0) {
+      profileOut.textContent = "Nothing yet. Turn on a switch above.\nEvery switch that is on adds one sentence here.";
+    } else {
+      profileOut.textContent = lines.join("\n");
+    }
+  }
+
+  for (var i = 0; i < PARTS.length; i++) {
+    document.getElementById(PARTS[i].id).addEventListener("change", update);
+  }
+
+  update();
+})();
+</script>
+</body>
+</html>
