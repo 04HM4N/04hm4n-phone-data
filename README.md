@@ -45,7 +45,7 @@ this repo. the live source folder is also at https://manoah.hackclub.app/handy/s
 
 ## how i used ai
 
-i used freebuff, an ai coding assistant, to build this project. i had the idea, picked the eight switches and decided what the page should show. freebuff wrote the html, css and javascript and the first draft of the page text. i went through all of it, changed the parts i wanted different and tested the page myself. freebuff also helped me clean up this readme.
+i wrote all the page text myself. i used freebuff, an ai coding assistant, for help with the code (the html, css and javascript). i read and tested everything myself.
 
 ## credits
 
