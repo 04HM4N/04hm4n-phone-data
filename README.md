@@ -30,6 +30,10 @@ then open http://localhost:8000
 
 https://manoah.hackclub.app/handy/
 
+## source code
+
+this repo. the live source folder is also at https://manoah.hackclub.app/handy/src/
+
 ## some notes
 
 - the page does not read your phone, your location, your contacts or your photos. the checkboxes are the only input
